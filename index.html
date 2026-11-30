@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALSON – aluminij, solari i grijanje | Varaždin</title>
+<meta name="description" content="Podkonstrukcije za solarne elektrane, aluminijske nadstrešnice, bioklimatske pergole, ograde po mjeri te plinske instalacije i centralno grijanje.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" aria-live="polite">
+  <img src="images/logo.svg" alt="ALSON">
+  <div class="bar"><span id="loaderBar"></span></div>
+  <small id="loaderTxt">Učitavanje 0%</small>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ALSON – početna"><img src="images/logo.svg" alt="ALSON"></a>
+  <nav>
+    <a href="#nadstresnice">Nadstrešnice</a>
+    <a href="#solari">Solari</a>
+    <a href="#ograde">Ograde</a>
+    <a href="#pergole">Pergole</a>
+    <a href="#grijanje">Grijanje</a>
+  </nav>
+  <a class="btn btn-dark" href="#upit">Pošalji upit</a>
+  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu">
+  <a href="#nadstresnice">Nadstrešnice</a><a href="#solari">Solari</a><a href="#ograde">Ograde</a>
+  <a href="#pergole">Pergole</a><a href="#grijanje">Grijanje</a><a href="#upit">Upit</a>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<main id="top">
+  <div class="scroller" id="scroller">
+
+    <section class="panel" data-from="0" data-to="0.045" id="hero">
+      <div class="card">
+        <p class="eyebrow">Varaždin · aluminij, solari i grijanje</p>
+        <h1>Sunce na krovu, hlad na terasi, toplina u kući.</h1>
+        <p>Podkonstrukcije i oprema za solarne elektrane, aluminijske nadstrešnice, bioklimatske pergole i ograde po mjeri, te plinske instalacije i centralno grijanje.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="#upit">Pošalji upit</a>
+          <a class="btn btn-ghost" href="#solari">Krenite od krova</a>
+        </div>
+        <dl class="facts">
+          <div><dt>35+ godina</dt><dd>iskustva u instalacijama</dd></div>
+          <div><dt>svi krovovi</dt><dd>ravni, kosi, industrijski</dd></div>
+          <div><dt>po mjeri</dt><dd>ograde i nadstrešnice</dd></div>
+          <div><dt>RAL</dt><dd>boja po izboru</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.115" data-to="0.17" id="nadstresnice">
+      <div class="card">
+        <p class="eyebrow">Aluminijske nadstrešnice</p>
+        <h2>Zaštita od kiše, sunca i snijega.</h2>
+        <p>Nadstrešnice od visokokvalitetnog aluminija s pokrovom od punog ili komornog polikarbonata ili limenih panela, za ulaze, terase, balkone, parkirna mjesta i poslovne objekte. Lagane su i izdržljive.</p>
+        <p>Svaku projektiramo tako da se uklopi u arhitekturu objekta, prema projektu i u specifičnim dimenzijama.</p>
+        <p class="label">Za</p>
+        <ul class="chips">
+          <li>Ulaze</li><li>Parkirna mjesta</li><li>Terase i balkone</li>
+          <li>Polikarbonat ili lim</li><li>Otporne na UV i udarce</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.195" data-to="0.29" id="solari">
+      <div class="card">
+        <p class="eyebrow">Solarne podkonstrukcije</p>
+        <h2>Podkonstrukcija za svaki krov.</h2>
+        <p>Nudimo širok asortiman podkonstrukcija za solarne elektrane, za ravne, kose, industrijske i specijalne krovne sustave. Svi elementi otporni su na koroziju, sol i ekstremne vremenske uvjete.</p>
+        <p>Uz njih i kompletnu opremu: solarne panele visokog učinka, grid-tie, hibridne i off-grid invertere te baterijske sustave različitih kapaciteta. Ovlašteni smo distributer solarnih podkonstrukcija Enset za područje Hrvatske. Prema vašem projektu izrađujemo ponudu i podržavamo instalatere, od savjetovanja i odabira opreme do pomoći tijekom izvedbe.</p>
+        <p class="label">Na jednom mjestu</p>
+        <ul class="chips">
+          <li>Podkonstrukcije za sve krovove</li><li>Solarni paneli</li><li>Inverteri</li>
+          <li>Baterijski sustavi</li><li>Ponuda prema projektu</li><li>Ovlašteni distributer Enset za Hrvatsku</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.375" data-to="0.49" id="ograde">
+      <div class="card">
+        <p class="eyebrow">Aluminijske ograde</p>
+        <h2>Ograda po mjeri, u boji po izboru.</h2>
+        <p>Izrađujemo i montiramo aluminijske ograde po mjeri, za kuće i balkone, poslovne prostore i industrijske objekte.</p>
+        <p>Boju po RAL-u, oblik i ispunu birate vi. Aluminij je otporan na koroziju, sol i vremenske uvjete, idealan za obalu, a održavanja je minimalno.</p>
+        <p class="label">Ograda</p>
+        <ul class="chips">
+          <li>Po mjeri</li><li>Boje po RAL-u</li><li>Oblik i ispuna</li>
+          <li>Idealno i za obalu</li><li>Precizna i brza montaža</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.575" data-to="0.69" id="pergole">
+      <div class="card">
+        <p class="eyebrow">Bioklimatske pergole</p>
+        <h2>Krov koji se otvara.</h2>
+        <p>Aluminijske bioklimatske pergole s rotirajućim lamelama: elektromotor otvara krov za svjetlo i prirodnu ventilaciju, a zatvara ga kad pada kiša.</p>
+        <p>Po želji s LED rasvjetom, zavjesama i zipscreen sustavom, izrađene po mjeri, za terase, vrtove i ugostiteljske objekte, i to tijekom cijele godine.</p>
+        <p class="label">Pergola</p>
+        <ul class="chips">
+          <li>Rotirajuće ili klizne lamele</li><li>Otvaranje elektromotorom</li><li>LED rasvjeta</li>
+          <li>Zipscreen zavjese</li><li>Otporne na vjetar, kišu i UV</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.70" data-to="0.885" id="grijanje">
+      <div class="card">
+        <p class="eyebrow">Plin, grijanje i vodovod</p>
+        <h2>Plin i grijanje, s ovlaštenjem.</h2>
+        <p>Pravni smo slijednik obrta PGV Kostanjevec za plinske instalacije, centralno grijanje i vodovod, s više od 35 godina iskustva. Ovlašteni smo izvođač plinskih instalacija distributera plina Termoplin d.d. Varaždin i ovlašteni Vaillant instalater.</p>
+        <p>Izvodimo kućne i poslovne instalacije plina, ispitivanje nepropusnosti i puštanje u rad, zamjenu i obnovu postojećih instalacija te ugradnju plinskih kondenzacijskih bojlera. Ovlaštenje za Vaillant znači stručnu montažu, dulju garanciju i podršku kroz cijeli životni vijek uređaja. Posjedujemo ateste za autogeno i elektrofuzijsko zavarivanje.</p>
+        <p class="label">Izvodimo</p>
+        <ul class="chips">
+          <li>Kućne i poslovne plinske instalacije</li><li>Ispitivanje nepropusnosti</li>
+          <li>Kondenzacijski bojleri</li><li>Vaillant instalater</li><li>Termoplin d.d. Varaždin</li><li>Elektrofuzijsko zavarivanje</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" data-from="0.905" data-to="0.945" id="onama">
+      <div class="card">
+        <p class="eyebrow">O nama</p>
+        <h2>Aluminij, sunce i plin iz Varaždina.</h2>
+        <p>ALSON d.o.o. iz Varaždina pravni je slijednik obrta PGV Kostanjevec i nastavlja njegovu više od 35 godina dugu tradiciju u plinskim instalacijama, centralnom grijanju i vodovodu. Uz to nudimo solarne podkonstrukcije, aluminijske nadstrešnice, pergole i ograde po mjeri.</p>
+      </div>
+    </section>
+
+    <section class="panel dark" data-from="0.955" data-to="1.01" id="upit">
+      <div class="card">
+        <p class="eyebrow">Upit</p>
+        <h2>Recite nam što gradite.</h2>
+        <p>Napišite što vam treba: elektrana, pergola, nadstrešnica, ograda ili plinska instalacija. Prema vašem projektu i mjerama izrađujemo ponudu.</p>
+        <form id="form" novalidate>
+          <label>Ime i prezime ili tvrtka<input name="name" required autocomplete="name"></label>
+          <div class="row">
+            <label>Proizvod
+              <select name="product">
+                <option>Solarne podkonstrukcije</option><option>Bioklimatska pergola</option>
+                <option>Aluminijska ograda</option><option>Aluminijska nadstrešnica</option>
+                <option>Plinska instalacija / grijanje</option>
+              </select>
+            </label>
+            <label>Mjesto<input name="city" autocomplete="address-level2"></label>
+          </div>
+          <label>Objekt, mjere ili projekt<input name="msg"></label>
+          <button class="btn btn-accent" type="submit">Pošalji upit</button>
+          <p class="note" id="formNote">Obrazac je onemogućen u ovom prijedlogu.</p>
+        </form>
+        <p class="foot">ALSON d.o.o.<br>Ulica braće Radić 134, 42000 Varaždin<br>
+          <a href="tel:+385989610656">+385 98 961 0656</a> · <a href="mailto:info@alson.hr">info@alson.hr</a><br>OIB: 85801831020<br>IBAN: HR5323600001103182356 · SWIFT/BIC: ZABAHR2X</p>
+        <div class="legal">
+          <span>Copyright © 2026 <b>K-SHAPE</b></span>
+          <button type="button" data-doc="privatnost">Politika privatnosti</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+<dialog id="doc" aria-labelledby="docTitle">
+  <button class="close" type="button" aria-label="Zatvori" id="docClose">×</button>
+  <article id="privatnost">
+    <h2 id="docTitle">Politika privatnosti</h2>
+    <p class="meta">Zadnja izmjena: 30. studenoga 2026.</p>
+    <h3>1. Voditelj obrade podataka</h3>
+    <p><b>ALSON d.o.o.</b><br>Ulica braće Radić 134, 42000 Varaždin, Republika Hrvatska<br>OIB: 85801831020<br>E-pošta: <a href="mailto:info@alson.hr">info@alson.hr</a><br>Tel.: <a href="tel:+385989610656">+385 98 961 0656</a></p>
+    <h3>2. Koji se podaci prikupljaju</h3>
+    <p>Putem obrasca za upit prikupljamo sljedeće osobne podatke: <b>ime i prezime</b> ili naziv tvrtke, <b>mjesto</b>, vrstu proizvoda te podatke o objektu, mjerama ili projektu koje sami upišete. Stranica ne koristi sustave za registraciju korisnika niti pohranjuje dodatne osobne podatke.</p>
+    <h3>3. Svrha i pravna osnova obrade</h3>
+    <p>Vaše podatke obrađujemo isključivo radi odgovora na vaš upit i izrade ponude. Pravna osnova za obradu je poduzimanje radnji na vaš zahtjev prije sklapanja ugovora (čl. 6. st. 1. t. b Uredbe (EU) 2016/679, GDPR), a za opće upite i <b>legitimni interes</b> voditelja obrade (čl. 6. st. 1. t. f GDPR-a), koji se sastoji u odgovaranju na upite zainteresiranih osoba i vođenju poslovne komunikacije. Podaci se ne koriste za automatizirano donošenje odluka niti za profiliranje.</p>
+    <h3>4. Primatelji podataka i prijenos izvan EU</h3>
+    <p>Vaši osobni podaci ne prenose se trećim stranama u komercijalne ili marketinške svrhe. Pristup podacima imaju isključivo ovlaštene osobe unutar tvrtke i pružatelji hosting usluga, isključivo u svrhu tehničkog održavanja sustava. Hosting pružatelji nalaze se unutar Europskoga gospodarskog prostora (EGP). Podatke iz obrasca ne prenosimo u treće zemlje. Davanje podataka nije zakonska ni ugovorna obveza, ali bez imena i načina kontakta ne možemo odgovoriti na upit.</p>
+    <h3>5. Rok čuvanja podataka</h3>
+    <p>Podatke iz obrasca čuvamo do <b>1 (jedne) godine</b> od primitka upita, nakon čega se trajno brišu. Podatke iz sklopljenih ugovora čuvamo u rokovima propisanim zakonom.</p>
+    <h3>6. Vaša prava</h3>
+    <p>Kao ispitanik imate sljedeća prava:</p>
+    <ul>
+      <li>pravo na pristup osobnim podacima</li>
+      <li>pravo na ispravak netočnih ili nepotpunih podataka</li>
+      <li>pravo na brisanje podataka („pravo na zaborav“)</li>
+      <li>pravo na ograničenje obrade</li>
+      <li>pravo na prigovor na obradu</li>
+      <li>pravo na prenosivost podataka</li>
+    </ul>
+    <p>Zahtjev pošaljite na: <a href="mailto:info@alson.hr">info@alson.hr</a>. Imate i pravo podnijeti pritužbu nadzornom tijelu (čl. 77. GDPR-a): Agenciji za zaštitu osobnih podataka (AZOP), <a href="https://azop.hr" target="_blank" rel="noopener">azop.hr</a>.</p>
+    <h3>7. Kolačići (cookies)</h3>
+    <p>Ova stranica ne koristi kolačiće za praćenje, analitiku ni marketing, niti uključuje sadržaj trećih strana. Svi su fontovi pohranjeni na našem poslužitelju, pa se prilikom posjeta vaši podaci ne šalju drugim pružateljima.</p>
+    <h3>8. Izmjene politike privatnosti</h3>
+    <p>Zadržavamo pravo izmjene ove politike privatnosti. Aktualna verzija uvijek je dostupna na ovoj stranici, a datum zadnje izmjene naveden je na vrhu dokumenta.</p>
+  </article>
+</dialog>
+
+<a class="btn btn-dark mobile-cta" href="#upit">Pošalji upit</a>
+
+<script src="script.js"></script>
+</body>
+</html>
