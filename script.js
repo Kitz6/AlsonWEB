@@ -1,61 +1,40 @@
 (() => {
-  const FRAMES = 681, PATH = i => `images/slide/AlsonAnim${String(i).padStart(4, '0')}.webp`;
-  const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d');
+  // Skrolanje vodi video (svaki kadar je ključni, pa je premotavanje trenutno).
+  // Uspravan ekran dobiva okomitu verziju.
+  const portraitMQ = matchMedia('(orientation: portrait)');
+  const SRC = portraitMQ.matches ? 'video/mob.mp4' : 'video/desk.mp4';
+  portraitMQ.addEventListener('change', () => location.reload());
+  const video = document.getElementById('stage');
   const scroller = document.getElementById('scroller');
   const panels = [...document.querySelectorAll('.panel')];
-  const nav = document.getElementById('nav');
   const mobile = matchMedia('(max-width:820px)'), landscape = matchMedia('(orientation:landscape)');
-  const imgs = new Array(FRAMES);
-  let loaded = 0, current = -1, target = 0, smooth = 0, dpr = 1;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
-    current = -1; draw(Math.round(smooth * (FRAMES - 1)));
-  }
-
-  // "cover" crop, na mobitelu fokus malo desno od središta
-  function draw(i) {
-    let img = imgs[i];
-    if (!img || !img.complete) { // najbliži učitani kadar
-      for (let d = 1; d < FRAMES; d++) {
-        const a = imgs[i - d], b = imgs[i + d];
-        if (a && a.complete) { img = a; break; }
-        if (b && b.complete) { img = b; break; }
-      }
-    }
-    if (!img || !img.naturalWidth) return;
-    const cw = canvas.width, ch = canvas.height;
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    const fx = cw / ch < 1 ? .6 : .5;
-    ctx.drawImage(img, (cw - w) * fx, (ch - h) / 2, w, h);
-    current = i;
-  }
-
-  // učitavanje: prvo svaki 10. kadar (brz pregled), zatim ostali
-  const order = [];
-  for (let i = 0; i < FRAMES; i += 10) order.push(i);
-  for (let i = 0; i < FRAMES; i++) if (i % 10) order.push(i);
   const loader = document.getElementById('loader');
   const bar = document.getElementById('loaderBar'), txt = document.getElementById('loaderTxt');
-  const NEED = Math.ceil(FRAMES / 10); // loader se skida kad je gotov grubi pregled
-  let q = 0, running = 0;
-  function pump() {
-    while (running < 8 && q < order.length) {
-      const i = order[q++]; running++;
-      const im = new Image(); im.decoding = 'async';
-      im.onload = im.onerror = () => {
-        running--; loaded++;
-        if (loaded <= NEED) {
-          const p = Math.round(loaded / NEED * 100);
-          bar.style.width = p + '%'; txt.textContent = `Učitavanje ${p}%`;
-          if (loaded === NEED) { loader.classList.add('done'); draw(0); }
+  let ready = false, duration = 0, target = 0, smooth = 0, lastDrawn = -1;
+
+  // cijeli video prvo povučemo u memoriju: tako je premotavanje glatko, a loader ima pravi postotak
+  async function load() {
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const len = +res.headers.get('content-length') || 0;
+      const reader = res.body.getReader(), chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        if (len) {
+          const p = Math.min(100, Math.round(got / len * 100));
+          bar.style.width = p + '%'; txt.textContent = `${t('loading')} ${p}%`;
         }
-        pump();
-      };
-      im.src = PATH(i); imgs[i] = im;
-    }
+      }
+      video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+    } catch (e) { video.src = SRC; }
+    await new Promise(r => video.readyState >= 2 ? r() : video.addEventListener('loadeddata', r, { once: true }));
+    duration = video.duration; ready = true;
+    video.currentTime = smooth * duration;
+    loader.classList.add('done');
   }
 
   function progress() {
@@ -68,20 +47,19 @@
     target = progress();
     smooth += (target - smooth) * .14;
     if (Math.abs(target - smooth) < .00005) smooth = target;
-    const i = Math.round(smooth * (FRAMES - 1));
-    if (i !== current) draw(i);
+    if (ready && !video.seeking) {
+      const tt = Math.min(duration - 0.001, smooth * duration);
+      if (Math.abs(video.currentTime - tt) > 0.02) video.currentTime = tt;
+    }
+    if (smooth === lastDrawn) { requestAnimationFrame(tick); return; } // ništa se nije promijenilo
+    lastDrawn = smooth;
 
     panels.forEach(p => {
       const o = win(smooth, +p.dataset.from, +p.dataset.to, .02);
       p.style.opacity = o; p.style.visibility = o > .01 ? 'visible' : 'hidden';
-      const a = +p.dataset.from, b = +p.dataset.to, t = (smooth - a) / (b - a);
-      const card = p.firstElementChild;
-      if (mobile.matches && !landscape.matches) { // kartica "plovi" prema gore kao u videu
-        p.style.transform = '';
-        let y = a <= 0 ? 0 : (1 - Math.min(1, Math.max(0, t) * 3.5)) * 22;
-        if (b <= 1 && t > .55) y -= (Math.min(1, t) - .55) / .45 * 34;
-        card.style.transform = `translateY(${y}vh)`;
-      } else { card.style.transform = ''; p.style.transform = `translateY(${(1 - o) * 18}px)`; }
+      // kartica ostaje na svom mjestu (ne prelazi sredinu), samo se pojavljuje i nestaje
+      p.firstElementChild.style.transform = '';
+      p.style.transform = `translateY(${(1 - o) * 18}px)`;
       p.classList.toggle('on', o > .5);
     });
     requestAnimationFrame(tick);
@@ -95,8 +73,8 @@
     fade.classList.add('on');
     setTimeout(() => {
       scrollTo({ top: y, behavior: 'instant' });
-      target = smooth = progress();
-      draw(Math.round(smooth * (FRAMES - 1)));
+      target = smooth = progress(); lastDrawn = -1;
+      if (ready) video.currentTime = Math.min(duration - 0.001, smooth * duration);
       requestAnimationFrame(() => { fade.classList.remove('on'); setTimeout(() => jumping = false, 300); });
     }, 280);
   }
@@ -128,9 +106,9 @@
 
   document.getElementById('form').addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('formNote').textContent = 'Hvala! (Obrazac je u ovom prijedlogu samo demonstracija.)';
+    const n = document.getElementById('formNote'); n.removeAttribute('data-i18n'); n.textContent = t('form_thanks');
   });
 
-  addEventListener('resize', resize);
-  resize(); pump(); requestAnimationFrame(tick);
+  addEventListener('resize', () => { lastDrawn = -1; });
+  load(); requestAnimationFrame(tick);
 })();
